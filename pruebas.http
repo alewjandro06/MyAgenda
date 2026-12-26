@@ -1,0 +1,29 @@
+### Listar todas las actividades
+GET http://localhost:3000/api/actividades
+
+### Registrar una actividad
+POST http://localhost:3000/api/actividades
+Content-Type: application/json
+
+{
+    "titulo": "Estudiar IPv6",
+    "asignatura": "Redes de Computadoras",
+    "fecha_entrega": "2027-01-05",
+    "prioridad": "Alta",
+    "descripcion": "Repasar direccionamiento IPv6"
+}
+### Consultar una actividad por ID
+GET http://localhost:3000/api/actividades/1
+### Actualizar una actividad
+PUT http://localhost:3000/api/actividades/1
+Content-Type: application/json
+
+{
+    "titulo": "Estudiar IPv6 y subnetting",
+    "asignatura": "Redes de Computadoras",
+    "fecha_entrega": "2027-01-08",
+    "prioridad": "Media",
+    "descripcion": "Repasar IPv6 y resolver ejercicios de subnetting"
+}
+### Eliminar una actividad
+DELETE http://localhost:3000/api/actividades/9

@@ -1,0 +1,338 @@
+/* Estilos básicos compartidos por las tres páginas. Tu equipo puede cambiarlos. */
+:root {
+  --tinta: #1b2a49;
+  --fondo: #f2f5fa;
+  --superficie: #ffffff;
+  --linea: #d5dbe8;
+  --acento: #2f5bea;
+  --texto-suave: #5b6784;
+  --alta: #c62f3b;
+  --media: #b9770e;
+  --baja: #2a7a4b;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--fondo);
+  color: var(--tinta);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a {
+  color: var(--acento);
+}
+.encabezado {
+  background: var(--tinta);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.5rem;
+  gap: 0.5rem;
+}
+.logo {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+.menu {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.menu a {
+  color: #c9d3ee;
+  text-decoration: none;
+  padding: 0.3rem 0.1rem;
+  border-bottom: 2px solid transparent;
+}
+.menu a:hover,
+.menu a.activo {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+.contenedor {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  flex: 1;
+}
+.contenedor-estrecho {
+  max-width: 620px;
+}
+.subtitulo {
+  color: var(--texto-suave);
+  margin-top: 0;
+}
+.presentacion {
+  margin-bottom: 2.5rem;
+}
+.presentacion h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+.dato {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+.dato-numero {
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+.dato-texto {
+  color: var(--texto-suave);
+}
+.dato-pendiente {
+  border-left: 5px solid var(--media);
+}
+.dato-completada {
+  border-left: 5px solid var(--baja);
+}
+.lista-proximas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.proxima {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+}
+.asignatura {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  margin: 0;
+}
+.boton {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.65rem 1.2rem;
+  border-radius: 8px;
+  border: 1px solid var(--acento);
+  background: var(--superficie);
+  color: var(--acento);
+  cursor: pointer;
+  text-decoration: none;
+}
+.boton-principal {
+  background: var(--acento);
+  color: #fff;
+}
+.boton-secundario {
+  border-color: var(--linea);
+  color: var(--tinta);
+}
+.boton-peligro {
+  border-color: var(--alta);
+  color: var(--alta);
+}
+.boton-chico {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.88rem;
+}
+.boton:hover {
+  filter: brightness(0.95);
+}
+:focus-visible {
+  outline: 3px solid #f2b705;
+  outline-offset: 2px;
+}
+.formulario {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+.campo {
+  margin-bottom: 1.1rem;
+  border: 0;
+  padding: 0;
+}
+.campo label,
+.campo legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  padding: 0;
+}
+input[type="text"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tinta);
+}
+.opciones {
+  display: flex;
+  gap: 1.5rem;
+}
+.opcion {
+  font-weight: 400 !important;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.error {
+  color: var(--alta);
+}
+.confirmacion {
+  background: #e4f4ea;
+  color: #1c5a36;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+.acciones {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.barra-herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+.campo-buscar {
+  flex: 1 1 260px;
+  margin: 0;
+}
+.filtros {
+  display: flex;
+  gap: 0.4rem;
+}
+.filtro {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--linea);
+  background: var(--superficie);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.filtro.activo {
+  background: var(--tinta);
+  color: #fff;
+  border-color: var(--tinta);
+}
+.lista-actividades {
+  display: grid;
+  gap: 0.8rem;
+}
+.actividad {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+.actividad h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.actividad p {
+  margin: 0.15rem 0;
+}
+.actividad-completada h2 {
+  text-decoration: line-through;
+  color: var(--texto-suave);
+}
+.actividad-acciones {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.meta {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.88rem;
+}
+.etiqueta {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.prioridad-alta {
+  color: var(--alta);
+}
+.prioridad-media {
+  color: var(--media);
+}
+.prioridad-baja {
+  color: var(--baja);
+}
+.estado-pendiente {
+  color: var(--media);
+}
+.estado-completada {
+  color: var(--baja);
+}
+.dialogo {
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  width: min(520px, 92vw);
+}
+.dialogo::backdrop {
+  background: rgba(27, 42, 73, 0.55);
+}
+.mensaje-vacio {
+  color: var(--texto-suave);
+  text-align: center;
+  padding: 1.5rem;
+}
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.pie {
+  text-align: center;
+  color: var(--texto-suave);
+  padding: 1.2rem;
+  border-top: 1px solid var(--linea);
+}
+[hidden] {
+  display: none !important;
+}
