@@ -67,12 +67,7 @@ npm run dev
 
 Acceder a la aplicación en http://localhost:3000.
 
-La base de datos datos.db se crea automáticamente.
 
-## Contexto académico
-
-Desarrollo Basado en Plataformas - Ingeniería de Software.
-Universidad Técnica de Manabí.
 
 ## Próximas mejoras
 
