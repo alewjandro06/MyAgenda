@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      JWT_SECRET: ${JWT_SECRET:?Configura JWT_SECRET en .env}
+      ADMIN_CORREO: ${ADMIN_CORREO}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      DB_RUTA: /app/datos/datos.db
+    volumes:
+      - datos-myagenda:/app/datos
+
+volumes:
+  datos-myagenda:

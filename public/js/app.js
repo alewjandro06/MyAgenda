@@ -121,10 +121,16 @@ async function actualizarEstadoActividadAPI(id, completada) {
     return resultado;
 }
 
-function escapeText(value) {
-  return String(value).replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
-  }[character]));
+// Crear elementos seguros sin interpretar datos de usuarios como HTML
+function crearElemento(etiqueta, clase = '', texto = '') {
+    const elemento = document.createElement(etiqueta);
+
+    if (clase) {
+        elemento.className = clase;
+    }
+
+    elemento.textContent = texto;
+    return elemento;
 }
 
 function formatDate(dateString) {
@@ -187,29 +193,55 @@ try {
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
     .slice(0, 3);
 
+  // Mostrar las notas sin interpretar sus datos como HTML
+  upcomingList.replaceChildren();
+
   if (upcoming.length === 0) {
-    upcomingList.innerHTML = `
-      <article class="note note-yellow"><span class="note-pin" aria-hidden="true"></span>
-        <p class="note-kicker">TU AGENDA</p><h3>Todo empieza aquí</h3>
-        <p>Registra tu primera actividad para verla en este espacio.</p></article>
-      <article class="note note-pink"><span class="note-pin" aria-hidden="true"></span>
-        <p class="note-kicker">RECUERDA</p><h3>Un paso a la vez</h3>
-        <p>Organiza tus entregas y cumple tus objetivos poco a poco.</p></article>
-      <article class="note note-lilac"><span class="note-pin" aria-hidden="true"></span>
-        <p class="note-kicker">CONSEJO</p><h3>Prioriza tus tareas</h3>
-        <p>Comienza por las actividades más próximas o importantes.</p></article>`;
+    const notasIniciales = [
+      ['note-yellow', 'TU AGENDA', 'Todo empieza aquí',
+        'Registra tu primera actividad para verla en este espacio.'],
+      ['note-pink', 'RECUERDA', 'Un paso a la vez',
+        'Organiza tus entregas y cumple tus objetivos poco a poco.'],
+      ['note-lilac', 'CONSEJO', 'Prioriza tus tareas',
+        'Comienza por las actividades más próximas o importantes.']
+    ];
+
+    notasIniciales.forEach(([color, etiqueta, titulo, mensaje]) => {
+      const nota = crearElemento('article', 'note ' + color);
+      const pin = crearElemento('span', 'note-pin');
+      pin.setAttribute('aria-hidden', 'true');
+
+      nota.append(
+        pin,
+        crearElemento('p', 'note-kicker', etiqueta),
+        crearElemento('h3', '', titulo),
+        crearElemento('p', '', mensaje)
+      );
+
+      upcomingList.appendChild(nota);
+    });
     return;
   }
 
   const colors = ['note-yellow', 'note-pink', 'note-lilac'];
-  upcomingList.innerHTML = upcoming.map((activity, index) => `
-    <article class="note ${colors[index]}">
-      <span class="note-pin" aria-hidden="true"></span>
-      <p class="note-kicker">${escapeText(activity.priority.toUpperCase())} · PENDIENTE</p>
-      <h3>${escapeText(activity.title)}</h3>
-      <p>${escapeText(activity.subject)}</p>
-      <span class="note-date">Entrega: ${escapeText(formatDate(activity.dueDate))}</span>
-    </article>`).join('');
+
+  upcoming.forEach((activity, index) => {
+    const nota = crearElemento('article', 'note ' + colors[index]);
+    const pin = crearElemento('span', 'note-pin');
+    pin.setAttribute('aria-hidden', 'true');
+
+    nota.append(
+      pin,
+      crearElemento('p', 'note-kicker',
+        activity.priority.toUpperCase() + ' · PENDIENTE'),
+      crearElemento('h3', '', activity.title),
+      crearElemento('p', '', activity.subject),
+      crearElemento('span', 'note-date',
+        'Entrega: ' + formatDate(activity.dueDate))
+    );
+
+    upcomingList.appendChild(nota);
+  });
 }
 
 /* ------------------------- REGISTRO: formulario ------------------------- */
@@ -459,17 +491,23 @@ function setupActivitiesPage() {
               ? 'Aún no tienes actividades registradas.'
               : 'No se encontraron actividades con esos criterios.';
 
-          list.innerHTML = `
-              <div class="empty-state">
-                  <span aria-hidden="true">🌷</span>
-                  <h3>${message}</h3>
-                  <p>Prueba otra búsqueda o registra una nueva actividad.</p>
-                  <a class="button button-primary"
-                     href="registro.html">
-                      Registrar actividad
-                  </a>
-              </div>
-          `;
+          const estadoVacio = crearElemento('div', 'empty-state');
+          const icono = crearElemento('span', '', '🌷');
+          icono.setAttribute('aria-hidden', 'true');
+
+          const enlace = crearElemento('a', 'button button-primary',
+              'Registrar actividad');
+          enlace.href = 'registro.html';
+
+          estadoVacio.append(
+              icono,
+              crearElemento('h3', '', message),
+              crearElemento('p', '',
+                  'Prueba otra búsqueda o registra una nueva actividad.'),
+              enlace
+          );
+
+          list.replaceChildren(estadoVacio);
 
           resultsMessage.textContent =
               '0 actividades mostradas.';
@@ -477,77 +515,70 @@ function setupActivitiesPage() {
           return;
       }
 
-      // Construir las tarjetas de actividades
-      list.innerHTML = filtered.map((activity) => `
+      // Construir las tarjetas de actividades con elementos DOM seguros
+      list.replaceChildren();
 
-          <article class="activity-card
-              ${activity.completed ? 'is-completed' : ''}">
+      filtered.forEach((activity) => {
 
-              <div class="activity-info">
+          const tarjeta = crearElemento(
+              'article',
+              'activity-card' + (activity.completed ? ' is-completed' : '')
+          );
 
-                  <h3 class="activity-title">
-                      ${escapeText(activity.title)}
-                  </h3>
+          const info = crearElemento('div', 'activity-info');
+          const titulo = crearElemento('h3', 'activity-title', activity.title);
+          const meta = crearElemento('div', 'activity-meta');
 
-                  <div class="activity-meta">
+          meta.append(
+              crearElemento('span', '', activity.subject),
+              crearElemento('span', '',
+                  'Entrega: ' + formatDate(activity.dueDate)),
+              crearElemento('span',
+                  'priority ' + priorityClass(activity.priority),
+                  activity.priority + ' prioridad'),
+              crearElemento('span',
+                  'status ' + (activity.completed ? 'status-done' : 'status-pending'),
+                  activity.completed ? 'Completada' : 'Pendiente')
+          );
 
-                      <span>
-                          ${escapeText(activity.subject)}
-                      </span>
+          info.append(titulo, meta);
 
-                      <span>
-                          Entrega: ${escapeText(formatDate(activity.dueDate))}
-                      </span>
+          if (activity.description) {
+              info.appendChild(
+                  crearElemento('p', 'activity-description', activity.description)
+              );
+          }
 
-                      <span class="priority
-                          ${priorityClass(activity.priority)}">
-                          ${escapeText(activity.priority)} prioridad
-                      </span>
+          const acciones = crearElemento('div', 'activity-actions');
+          const botones = [
+              {
+                  accion: 'toggle',
+                  texto: activity.completed ? 'Reabrir' : 'Completar',
+                  clase: 'action-button'
+              },
+              {
+                  accion: 'edit',
+                  texto: 'Editar',
+                  clase: 'action-button'
+              },
+              {
+                  accion: 'delete',
+                  texto: 'Eliminar',
+                  clase: 'action-button delete'
+              }
+          ];
 
-                      <span class="status
-                          ${activity.completed
-                              ? 'status-done'
-                              : 'status-pending'}">
+          botones.forEach(({ accion, texto, clase }) => {
+              const boton = crearElemento('button', clase, texto);
+              boton.type = 'button';
+              boton.dataset.action = accion;
+              boton.dataset.id = activity.id;
+              acciones.appendChild(boton);
+          });
 
-                          ${activity.completed
-                              ? 'Completada'
-                              : 'Pendiente'}
-
-                      </span>
-
-                  </div>
-
-                  ${activity.description
-                      ? `<p class="activity-description">
-                          ${escapeText(activity.description)}
-                         </p>`
-                      : ''}
-
-              </div>
-              <div class="activity-actions">
-                  <button class="action-button"
-                          type="button"
-                          data-action="toggle"
-                          data-id="${escapeText(activity.id)}">
-                      ${activity.completed ? 'Reabrir' : 'Completar'}
-                  </button>
-                  <button class="action-button"
-                          type="button"
-                          data-action="edit"
-                          data-id="${escapeText(activity.id)}">
-                      Editar
-                  </button>
-                  <button class="action-button delete"
-                          type="button"
-                          data-action="delete"
-                          data-id="${escapeText(activity.id)}">
-                      Eliminar
-                  </button>
-              </div>
-
-          </article>
-
-      `).join('');
+          tarjeta.append(info, acciones);
+          list.appendChild(tarjeta);
+      });
 
       resultsMessage.textContent =
           `${filtered.length} ${filtered.length === 1

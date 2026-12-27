@@ -1,5 +1,6 @@
 const express = require('express');
 const db = require('../db');
+const { validarActividad } = require('../validaciones');
 
 // Importar los middlewares de seguridad
 const {
@@ -82,36 +83,21 @@ router.post('/', (req, res) => {
         descripcion = ''
     } = req.body ?? {};
 
-    // Validación de los datos
-    if (
-        typeof titulo !== 'string' ||
-        titulo.trim().length < 3 ||
-        titulo.trim().length > 100 ||
-        typeof asignatura !== 'string' ||
-        asignatura.trim().length < 2 ||
-        asignatura.trim().length > 70 ||
-        typeof fecha_entrega !== 'string' ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(fecha_entrega) ||
-        !['Alta', 'Media', 'Baja'].includes(prioridad) ||
-        typeof descripcion !== 'string' ||
-        descripcion.length > 500
-    ) {
-        return res.status(400).json({
-            mensaje: 'Los datos de la actividad no son válidos'
-        });
-    }
+   // Validar los datos de la actividad
+const errores = validarActividad({
+    titulo,
+    asignatura,
+    fecha_entrega,
+    prioridad,
+    descripcion
+});
 
-    // Validar la fecha
-    const fecha = new Date(`${fecha_entrega}T00:00:00Z`);
-
-    if (
-        Number.isNaN(fecha.getTime()) ||
-        fecha.toISOString().slice(0, 10) !== fecha_entrega
-    ) {
-        return res.status(400).json({
-            mensaje: 'La fecha de entrega no es válida'
-        });
-    }
+if (errores.length > 0) {
+    return res.status(400).json({
+        mensaje: errores[0],
+        errores
+    });
+}
 
     // Registrar la actividad junto a su propietario
     const sql = `

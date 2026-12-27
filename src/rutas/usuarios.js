@@ -1,5 +1,6 @@
 const express = require('express');
 const db = require('../db');
+const { registrarUsuario } = require('../servicios/registro');
 
 const {
     verificarToken,
@@ -32,5 +33,6 @@ router.get('/', (req, res) => {
 
     });
 });
+router.post('/administradores', registrarUsuario('admin'));
 
 module.exports = router;
