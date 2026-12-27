@@ -1,77 +1,93 @@
 ﻿# MyAgenda
+Aplicación web para la organización y gestión
+de actividades académicas de estudiantes.
 
-## Descripción
+## Aplicación desplegada
 
-Aplicación web Full Stack orientada a la organización y gestión de actividades académicas de los estudiantes.
-
-## Objetivo
-
-Desarrollar una aplicación web sencilla, intuitiva y adaptable que permita a los estudiantes gestionar sus responsabilidades académicas.
-
-## Evolución del proyecto
-
-MyAgenda evolucionó desde una aplicación frontend con almacenamiento en localStorage hacia una aplicación cliente-servidor con API REST y persistencia mediante SQLite.
+https://myagenda-2fh7.onrender.com/login.html
 
 ## Funcionalidades
 
-- Panel de estadísticas.
-- Registro, consulta, edición y eliminación de actividades.
-- Clasificación por asignatura, prioridad y fecha.
-- Búsqueda y filtros.
-- Control de actividades pendientes y completadas.
-- Persistencia de datos en SQLite.
+- Registro e inicio de sesión.
+- Autenticación mediante JWT.
+- Autorización por roles de usuario y administrador.
+- CRUD de actividades académicas.
+- Agendas personales independientes.
+- Búsqueda, filtros y estadísticas.
+- Gestión administrativa de usuarios.
+- Persistencia mediante SQLite.
+- Pruebas automatizadas con Jest y Supertest.
+- Despliegue mediante Docker y Render.
 
-## Tecnologías
+## Tecnologías utilizadas
 
 - Frontend: HTML5, CSS3 y JavaScript.
 - Backend: Node.js y Express.
 - Base de datos: SQLite.
-- Comunicación: API REST y Fetch API.
-- Herramientas: Cursor, Git, GitHub y REST Client.
+- Seguridad: bcrypt y JWT.
+- Pruebas: Jest y Supertest.
+- Contenerización: Docker y Docker Compose.
+- Despliegue: Render.
+- Control de versiones: Git y GitHub.
 
-## Arquitectura
-
-El proyecto implementa una arquitectura cliente-servidor con separación de responsabilidades entre presentación, API y acceso a datos.
-
-## Endpoints de la API REST
-
-| Método | Endpoint | Descripción |
-|---|---|---|
-| GET | /api/actividades | Listar actividades |
-| GET | /api/actividades/:id | Consultar actividad |
-| POST | /api/actividades | Registrar actividad |
-| PUT | /api/actividades/:id | Actualizar actividad |
-| DELETE | /api/actividades/:id | Eliminar actividad |
-| PATCH | /api/actividades/:id/estado | Completar o reabrir |
-
-## Instalación y ejecución
+## Instalación local
 
 Clonar el repositorio:
 
 ```bash
 git clone https://github.com/alewjandro06/MyAgenda.git
 cd MyAgenda
-```
-
-Instalar dependencias:
-
-```bash
 npm ci
 ```
 
-Iniciar el servidor:
+Crear un archivo .env y configurar JWT_SECRET.
+Opcionalmente, configurar ADMIN_CORREO y ADMIN_PASSWORD
+para crear una cuenta administrativa inicial.
+
+Iniciar la aplicación:
 
 ```bash
 npm run dev
 ```
 
-Acceder a la aplicación en http://localhost:3000.
+Acceder a http://localhost:3000.
 
+## Pruebas automatizadas
 
+```bash
+npm test
+```
 
-## Próximas mejoras
+El proyecto cuenta con 20 pruebas automatizadas aprobadas,
+incluyendo validaciones, autenticación, autorización
+y operaciones de la API REST.
 
-- Autenticación de usuarios.
-- Registro e inicio de sesión.
-- Autorización mediante roles.
-- Asociación de actividades a cada usuario.
+Consultar la cobertura:
+
+```bash
+npx jest --coverage
+```
+
+## Ejecución con Docker
+
+Con Docker instalado y las variables de entorno configuradas:
+
+```bash
+docker compose up --build
+```
+
+## Despliegue
+
+MyAgenda se publicó en Render utilizando el Dockerfile
+del repositorio y variables de entorno para los secretos.
+
+El almacenamiento SQLite en el plan gratuito de Render
+es efímero y puede reiniciarse junto con el servicio.
+
+## Contexto académico
+
+Universidad Técnica de Manabí.
+
+Carrera de Ingeniería de Software.
+
+Asignatura: Desarrollo Basado en Plataformas.
