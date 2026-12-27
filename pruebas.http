@@ -1,29 +1,107 @@
-### Listar todas las actividades
-GET http://localhost:3000/api/actividades
+@baseUrl = http://localhost:3000
 
-### Registrar una actividad
-POST http://localhost:3000/api/actividades
+### REGISTRO DE USUARIO - 201
+POST {{baseUrl}}/api/auth/registro
 Content-Type: application/json
+
+{
+    "nombre": "Usuario de evidencia",
+    "correo": "evidencia@example.com",
+    "password": "Agenda12345"
+}
+
+### INICIO DE SESIÓN - USUARIO
+# @name loginUsuario
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+    "correo": "prueba@example.com",
+    "password": "Agenda12345"
+}
+
+### INICIO DE SESIÓN - ADMINISTRADOR
+# @name loginAdmin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+    "correo": "alejandro@example.com",
+    "password": "Agenda12345"
+}
+
+### CREDENCIALES INCORRECTAS - 401
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+    "correo": "prueba@example.com",
+    "password": "ClaveIncorrecta"
+}
+
+### CONSULTAR PERFIL
+GET {{baseUrl}}/api/auth/perfil
+Authorization: Bearer {{loginUsuario.response.body.$.token}}
+
+### CONSULTAR ACTIVIDADES SIN TOKEN - 401
+GET {{baseUrl}}/api/actividades
+
+### LISTAR ACTIVIDADES PROPIAS
+GET {{baseUrl}}/api/actividades
+Authorization: Bearer {{loginUsuario.response.body.$.token}}
+
+### REGISTRAR ACTIVIDAD - 201
+# @name crearActividad
+POST {{baseUrl}}/api/actividades
+Content-Type: application/json
+Authorization: Bearer {{loginUsuario.response.body.$.token}}
 
 {
     "titulo": "Estudiar IPv6",
     "asignatura": "Redes de Computadoras",
     "fecha_entrega": "2027-01-05",
     "prioridad": "Alta",
-    "descripcion": "Repasar direccionamiento IPv6"
+    "descripcion": "Prueba de MyAgenda 3.0"
 }
-### Consultar una actividad por ID
-GET http://localhost:3000/api/actividades/1
-### Actualizar una actividad
-PUT http://localhost:3000/api/actividades/1
+
+### CONSULTAR ACTIVIDAD PROPIA
+GET {{baseUrl}}/api/actividades/{{crearActividad.response.body.$.id}}
+Authorization: Bearer {{loginUsuario.response.body.$.token}}
+
+### ACTUALIZAR ACTIVIDAD PROPIA
+PUT {{baseUrl}}/api/actividades/{{crearActividad.response.body.$.id}}
 Content-Type: application/json
+Authorization: Bearer {{loginUsuario.response.body.$.token}}
 
 {
     "titulo": "Estudiar IPv6 y subnetting",
     "asignatura": "Redes de Computadoras",
     "fecha_entrega": "2027-01-08",
     "prioridad": "Media",
-    "descripcion": "Repasar IPv6 y resolver ejercicios de subnetting"
+    "descripcion": "Actividad actualizada"
 }
-### Eliminar una actividad
-DELETE http://localhost:3000/api/actividades/9
+
+### COMPLETAR ACTIVIDAD
+PATCH {{baseUrl}}/api/actividades/{{crearActividad.response.body.$.id}}/estado
+Content-Type: application/json
+Authorization: Bearer {{loginUsuario.response.body.$.token}}
+
+{
+    "completada": 1
+}
+
+### CONSULTAR ACTIVIDAD AJENA - 404
+GET {{baseUrl}}/api/actividades/{{crearActividad.response.body.$.id}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### CONSULTAR USUARIOS CON ROL USUARIO - 403
+GET {{baseUrl}}/api/usuarios
+Authorization: Bearer {{loginUsuario.response.body.$.token}}
+
+### CONSULTAR USUARIOS CON ROL ADMIN - 200
+GET {{baseUrl}}/api/usuarios
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### ELIMINAR ACTIVIDAD PROPIA
+DELETE {{baseUrl}}/api/actividades/{{crearActividad.response.body.$.id}}
+Authorization: Bearer {{loginUsuario.response.body.$.token}}

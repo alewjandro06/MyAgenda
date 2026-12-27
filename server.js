@@ -1,6 +1,8 @@
 const express = require('express');
 const path = require('path');
 const rutasActividades = require('./src/rutas/actividades');
+const rutasAuth = require('./src/rutas/auth');
+const rutasUsuarios = require('./src/rutas/usuarios');
 
 // Inicialización de Express
 const app = express();
@@ -14,6 +16,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Montar las rutas de la API REST
 app.use('/api/actividades', rutasActividades);
+app.use('/api/auth', rutasAuth);
+app.use('/api/usuarios', rutasUsuarios);
 
 // Levantar el servidor
 app.listen(PORT, () => {

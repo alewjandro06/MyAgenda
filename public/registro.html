@@ -6,9 +6,10 @@
   <meta name="description" content="Registra una nueva actividad académica en MyAgenda.">
   <title>MyAgenda | Registrar actividad</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
-<body data-page="registro">
+<body data-protected="true" data-page="registro">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <a class="brand" href="index.html">
@@ -20,10 +21,14 @@
       <a class="nav-link" href="index.html">Inicio</a>
       <a class="nav-link active" href="registro.html" aria-current="page">Registrar actividad</a>
       <a class="nav-link" href="tareas.html">Mis actividades</a>
+      <a class="nav-link" id="admin-link" href="usuarios.html" hidden>Usuarios</a>
+      <span class="session-label" id="session-user" hidden></span>
+      <button class="button button-secondary logout-button" id="logout-button" type="button" hidden>Cerrar sesión</button>
     </nav>
   </header>
 
-  <main class="container" id="contenido">
+  <div class="container session-status" id="session-status" role="status">Verificando sesión…</div>
+  <main class="container" id="contenido" hidden>
     <section class="page-intro">
       <p class="eyebrow">ANOTA TUS PENDIENTES</p>
       <h1 id="form-page-title">Registrar nueva actividad</h1>

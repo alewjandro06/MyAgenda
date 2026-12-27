@@ -2,7 +2,7 @@
 
 /*
  * MyAgenda
- * Lógica compartida por index.html, registro.html y tareas.html.
+ * Lógica de actividades compartida por index.html, registro.html y tareas.html.
  * Las actividades se consultan y guardan a través de la API REST y SQLite.
  */
 
@@ -23,7 +23,7 @@ function adaptarActividad(actividad) {
 }
 async function obtenerActividadAPI(id) {
 
-  const respuesta = await fetch(
+  const respuesta = await MyAgendaAuth.fetchAutenticado(
       `${API}/${encodeURIComponent(id)}`
   );
 
@@ -41,7 +41,7 @@ async function obtenerActividadAPI(id) {
 // Consultar todas las actividades desde la API REST
 async function listarActividadesAPI() {
 
-    const respuesta = await fetch(API);
+    const respuesta = await MyAgendaAuth.fetchAutenticado(API);
 
     if (!respuesta.ok) {
         throw new Error('No se pudieron cargar las actividades');
@@ -54,7 +54,7 @@ async function listarActividadesAPI() {
 // Eliminar una actividad mediante la API REST
 async function eliminarActividadAPI(id) {
 
-    const respuesta = await fetch(
+    const respuesta = await MyAgendaAuth.fetchAutenticado(
         `${API}/${encodeURIComponent(id)}`, {
             method: 'DELETE'
         }
@@ -73,7 +73,7 @@ async function eliminarActividadAPI(id) {
 // Registrar o actualizar una actividad mediante la API
 async function guardarActividadAPI(data, id = '') {
 
-  const respuesta = await fetch(id ? `${API}/${encodeURIComponent(id)}` : API, {
+  const respuesta = await MyAgendaAuth.fetchAutenticado(id ? `${API}/${encodeURIComponent(id)}` : API, {
       method: id ? 'PUT' : 'POST',
 
       headers: {
@@ -100,7 +100,7 @@ async function guardarActividadAPI(data, id = '') {
 
 // Cambiar únicamente el estado de una actividad en SQLite
 async function actualizarEstadoActividadAPI(id, completada) {
-    const respuesta = await fetch(`${API}/${encodeURIComponent(id)}/estado`, {
+    const respuesta = await MyAgendaAuth.fetchAutenticado(`${API}/${encodeURIComponent(id)}/estado`, {
         method: 'PATCH',
         headers: {
             'Content-Type': 'application/json'
@@ -656,8 +656,11 @@ function setupActivitiesPage() {
 
 /* ------------------------- Inicialización ------------------------- */
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   setupMenu();
+  // No consultar ni renderizar actividades hasta comprobar la sesión.
+  const usuario = await MyAgendaAuth.inicializarPagina();
+  if (!usuario) return;
 
   const page = document.body.dataset.page;
   if (page === 'inicio') renderDashboard();

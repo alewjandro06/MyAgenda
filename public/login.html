@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inicia sesión en tu agenda académica.">
+  <title>MyAgenda | Iniciar sesión</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+</head>
+<body class="auth-page" data-page="login">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header auth-header">
+    <a class="brand" href="login.html">
+      <span class="brand-icon" aria-hidden="true">✿</span>
+      <span>My<span class="brand-accent">Agenda</span></span>
+    </a>
+    <a class="nav-link" href="registro-usuario.html">Crear cuenta</a>
+  </header>
+  <main class="container auth-layout" id="contenido">
+    <section class="auth-intro" aria-labelledby="auth-title">
+      <h1 id="auth-title">Tu vida académica, en orden.</h1>
+      <p class="intro-text">Accede a tu agenda personal y continúa donde te quedaste.</p>
+      <article class="note note-lilac auth-note">
+        <span class="note-pin" aria-hidden="true"></span>
+        <h2>Tu agenda, a tu ritmo.</h2>
+        <p>Organiza tus entregas, prioridades y tareas en un espacio personal.</p>
+      </article>
+    </section>
+    <section class="panel auth-panel" aria-labelledby="form-title">
+      <h2 id="form-title">Iniciar sesión</h2>
+      <form id="login-form" method="post">
+        <div class="form-field">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" autocomplete="username" placeholder="tu@correo.com" required>
+        </div>
+        <div class="form-field">
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="button button-primary auth-submit" type="submit">Iniciar sesión</button>
+        <p class="form-feedback" id="auth-feedback" role="status" aria-live="polite"></p>
+      </form>
+      <p class="auth-switch">¿Aún no tienes cuenta? <a class="text-link" href="registro-usuario.html">Regístrate</a></p>
+    </section>
+  </main>
+  <footer class="site-footer"><p><strong>MyAgenda</strong> · Organiza tus actividades, alcanza tus metas.</p></footer>
+</body>
+</html>

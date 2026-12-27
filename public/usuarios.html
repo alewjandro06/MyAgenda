@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta las cuentas registradas en MyAgenda.">
+  <title>MyAgenda | Usuarios</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/usuarios.js" defer></script>
+</head>
+<body data-protected="true" data-page="usuarios">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-icon" aria-hidden="true">✿</span>
+      <span>My<span class="brand-accent">Agenda</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menú</button>
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+      <a class="nav-link" href="index.html">Inicio</a>
+      <a class="nav-link" href="registro.html">Registrar actividad</a>
+      <a class="nav-link" href="tareas.html">Mis actividades</a>
+      <a class="nav-link active" id="admin-link" href="usuarios.html" aria-current="page" hidden>Usuarios</a>
+      <span class="session-label" id="session-user" hidden></span>
+      <button class="button button-secondary logout-button" id="logout-button" type="button" hidden>Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <div class="container session-status" id="session-status" role="status">Verificando sesión…</div>
+  <main class="container" id="contenido" hidden>
+    <section class="page-intro">
+      <h1>Usuarios registrados</h1>
+      <p class="intro-text">Consulta los datos de las cuentas y sus roles.</p>
+    </section>
+    <section class="panel" aria-labelledby="users-title">
+      <div class="section-heading"><h2 id="users-title">Cuentas de MyAgenda</h2><span id="user-count" class="muted small-text"></span></div>
+      <div class="table-scroll">
+        <table class="users-table">
+          <thead><tr><th scope="col">ID</th><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Rol</th></tr></thead>
+          <tbody id="users-list"></tbody>
+        </table>
+      </div>
+      <p id="users-feedback" class="form-feedback" role="status" aria-live="polite">Cargando usuarios…</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p><strong>MyAgenda</strong> · Organiza tus actividades, alcanza tus metas.</p>
+    <p class="footer-small">Proyecto desarrollado  por: Anchundia Menoscal Zamara Zulay, Bello Choez Amira Jordana, Garcia Tuarez Jose Alejandro.</p>
+  </footer>
+</body>
+</html>

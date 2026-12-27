@@ -241,3 +241,34 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); }
   .filter-button { flex: 1; padding: .5rem .45rem; }
   .panel { padding: 1rem; }
 }
+
+/* MyAgenda 3.0: autenticación, sesión y administración */
+[hidden] { display: none !important; }
+.auth-page { min-height: 100vh; display: flex; flex-direction: column; }
+.auth-page .site-footer { margin-top: auto; }
+.auth-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 5rem); max-width: 920px; min-height: 65vh; }
+.auth-intro h1 { max-width: 12ch; }
+.auth-note { margin-top: 2.2rem; max-width: 330px; min-height: 132px; padding-top: 1.8rem; }
+.auth-panel { padding: clamp(1.3rem, 4vw, 2rem); }
+.auth-panel h2 { margin-bottom: 1.4rem; }
+.auth-submit { width: 100%; margin-top: .3rem; }
+.auth-switch { font-size: .86rem; color: var(--muted); margin: 1.1rem 0 0; text-align: center; }
+.button:disabled { opacity: .65; cursor: wait; }
+.is-error { color: var(--danger); }
+.session-label { max-width: 190px; overflow-wrap: anywhere; color: var(--muted); font-size: .8rem; padding: .4rem .65rem; }
+.logout-button { min-height: 39px; font-size: .82rem; white-space: nowrap; }
+.session-status { text-align: center; padding: 2rem 1rem; color: var(--muted); }
+.session-status.is-error { color: var(--danger); }
+.table-scroll { overflow-x: auto; }
+.users-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+.users-table th, .users-table td { padding: .95rem .8rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.users-table th { background: #f6f2fa; color: var(--primary-dark); }
+.users-table td:first-child { width: 3rem; }
+@media (min-width: 781px) { .main-nav { flex-wrap: wrap; justify-content: flex-end; } }
+@media (max-width: 780px) {
+  .auth-layout { grid-template-columns: 1fr; gap: 1.5rem; min-height: auto; max-width: 520px; }
+  .auth-intro h1 { max-width: none; }
+  .auth-note { display: none; }
+  .session-label { max-width: none; text-align: center; }
+  .users-table { min-width: 510px; }
+}

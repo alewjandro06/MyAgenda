@@ -6,9 +6,10 @@
   <meta name="description" content="MyAgenda: organiza tus actividades académicas.">
   <title>MyAgenda | Inicio</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
-<body data-page="inicio">
+<body data-protected="true" data-page="inicio">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <a class="brand" href="index.html">
@@ -20,14 +21,18 @@
       <a class="nav-link active" href="index.html" aria-current="page">Inicio</a>
       <a class="nav-link" href="registro.html">Registrar actividad</a>
       <a class="nav-link" href="tareas.html">Mis actividades</a>
+      <a class="nav-link" id="admin-link" href="usuarios.html" hidden>Usuarios</a>
+      <span class="session-label" id="session-user" hidden></span>
+      <button class="button button-secondary logout-button" id="logout-button" type="button" hidden>Cerrar sesión</button>
     </nav>
   </header>
 
-  <main class="container" id="contenido">
+  <div class="container session-status" id="session-status" role="status">Verificando sesión…</div>
+  <main class="container" id="contenido" hidden>
     <section class="welcome-section">
       <div>
         <p class="eyebrow">TU ESPACIO DE ORGANIZACIÓN</p>
-        <h1>¡Hola! Organiza tu vida académica <span aria-hidden="true">☀️</span></h1>
+        <h1>¡Hola, <span id="welcome-name">estudiante</span>! Organiza tu vida académica <span aria-hidden="true">☀️</span></h1>
         <p class="intro-text">Ten tus actividades en orden y avanza a tu propio ritmo.</p>
       </div>
       <a class="button button-primary" href="registro.html">＋ Registrar actividad</a>

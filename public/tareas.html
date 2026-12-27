@@ -6,9 +6,10 @@
   <meta name="description" content="Consulta y administra tus actividades académicas en MyAgenda.">
   <title>MyAgenda | Mis actividades</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
-<body data-page="tareas">
+<body data-protected="true" data-page="tareas">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <a class="brand" href="index.html">
@@ -20,10 +21,14 @@
       <a class="nav-link" href="index.html">Inicio</a>
       <a class="nav-link" href="registro.html">Registrar actividad</a>
       <a class="nav-link active" href="tareas.html" aria-current="page">Mis actividades</a>
+      <a class="nav-link" id="admin-link" href="usuarios.html" hidden>Usuarios</a>
+      <span class="session-label" id="session-user" hidden></span>
+      <button class="button button-secondary logout-button" id="logout-button" type="button" hidden>Cerrar sesión</button>
     </nav>
   </header>
 
-  <main class="container" id="contenido">
+  <div class="container session-status" id="session-status" role="status">Verificando sesión…</div>
+  <main class="container" id="contenido" hidden>
     <section class="page-intro page-intro-row">
       <div>
         <p class="eyebrow">REVISA TU PROGRESO</p>

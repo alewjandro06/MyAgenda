@@ -1,13 +1,29 @@
 const express = require('express');
 const db = require('../db');
 
+// Importar los middlewares de seguridad
+const {
+    verificarToken,
+    permitirRoles
+} = require('../middleware/auth');
+
 const router = express.Router();
 
-// READ - Listar todas las actividades
-router.get('/', (req, res) => {
-    const sql = 'SELECT * FROM actividades ORDER BY fecha_entrega ASC';
+// Proteger todas las rutas de actividades
+router.use(verificarToken, permitirRoles('usuario', 'admin'));
 
-    db.all(sql, [], (error, filas) => {
+
+// READ - Listar las actividades del usuario autenticado
+router.get('/', (req, res) => {
+
+    const sql = `
+        SELECT * FROM actividades
+        WHERE usuario_id = ?
+        ORDER BY fecha_entrega ASC
+    `;
+
+    db.all(sql, [req.usuario.id], (error, filas) => {
+
         if (error) {
             return res.status(500).json({
                 mensaje: 'Error al consultar las actividades'
@@ -18,11 +34,26 @@ router.get('/', (req, res) => {
     });
 });
 
-// READ - Consultar una actividad por ID
-router.get('/:id', (req, res) => {
-    const sql = 'SELECT * FROM actividades WHERE id = ?';
 
-    db.get(sql, [req.params.id], (error, fila) => {
+// READ - Consultar una actividad propia por ID
+router.get('/:id', (req, res) => {
+
+    const id = Number(req.params.id);
+
+    // Validar el ID
+    if (!Number.isSafeInteger(id) || id <= 0) {
+        return res.status(400).json({
+            mensaje: 'ID de actividad no válido'
+        });
+    }
+
+    const sql = `
+        SELECT * FROM actividades
+        WHERE id = ? AND usuario_id = ?
+    `;
+
+    db.get(sql, [id, req.usuario.id], (error, fila) => {
+
         if (error) {
             return res.status(500).json({
                 mensaje: 'Error al consultar la actividad'
@@ -38,6 +69,8 @@ router.get('/:id', (req, res) => {
         res.json(fila);
     });
 });
+
+
 // CREATE - Registrar una actividad
 router.post('/', (req, res) => {
 
@@ -68,6 +101,7 @@ router.post('/', (req, res) => {
         });
     }
 
+    // Validar la fecha
     const fecha = new Date(`${fecha_entrega}T00:00:00Z`);
 
     if (
@@ -79,13 +113,15 @@ router.post('/', (req, res) => {
         });
     }
 
+    // Registrar la actividad junto a su propietario
     const sql = `
         INSERT INTO actividades
-        (titulo, asignatura, fecha_entrega, prioridad, descripcion)
-        VALUES (?, ?, ?, ?, ?)
+        (usuario_id, titulo, asignatura, fecha_entrega, prioridad, descripcion)
+        VALUES (?, ?, ?, ?, ?, ?)
     `;
 
     const datos = [
+        req.usuario.id,
         titulo.trim(),
         asignatura.trim(),
         fecha_entrega,
@@ -94,6 +130,7 @@ router.post('/', (req, res) => {
     ];
 
     db.run(sql, datos, function (error) {
+
         if (error) {
             return res.status(500).json({
                 mensaje: 'Error al registrar la actividad'
@@ -106,7 +143,9 @@ router.post('/', (req, res) => {
         });
     });
 });
-// UPDATE - Actualizar una actividad
+
+
+// UPDATE - Actualizar una actividad propia
 router.put('/:id', (req, res) => {
 
     const id = Number(req.params.id);
@@ -145,6 +184,7 @@ router.put('/:id', (req, res) => {
         });
     }
 
+    // Validar la fecha
     const fecha = new Date(`${fecha_entrega}T00:00:00Z`);
 
     if (
@@ -156,7 +196,7 @@ router.put('/:id', (req, res) => {
         });
     }
 
-    // Consulta SQL para actualizar
+    // Actualizar únicamente actividades propias
     const sql = `
         UPDATE actividades
         SET titulo = ?,
@@ -164,7 +204,7 @@ router.put('/:id', (req, res) => {
             fecha_entrega = ?,
             prioridad = ?,
             descripcion = ?
-        WHERE id = ?
+        WHERE id = ? AND usuario_id = ?
     `;
 
     const datos = [
@@ -173,7 +213,8 @@ router.put('/:id', (req, res) => {
         fecha_entrega,
         prioridad,
         descripcion.trim(),
-        id
+        id,
+        req.usuario.id
     ];
 
     db.run(sql, datos, function (error) {
@@ -195,7 +236,9 @@ router.put('/:id', (req, res) => {
         });
     });
 });
-// DELETE - Eliminar una actividad
+
+
+// DELETE - Eliminar una actividad propia
 router.delete('/:id', (req, res) => {
 
     const id = Number(req.params.id);
@@ -207,10 +250,13 @@ router.delete('/:id', (req, res) => {
         });
     }
 
-    // Consulta SQL para eliminar
-    const sql = 'DELETE FROM actividades WHERE id = ?';
+    // Eliminar únicamente actividades propias
+    const sql = `
+        DELETE FROM actividades
+        WHERE id = ? AND usuario_id = ?
+    `;
 
-    db.run(sql, [id], function (error) {
+    db.run(sql, [id, req.usuario.id], function (error) {
 
         if (error) {
             return res.status(500).json({
@@ -229,7 +275,9 @@ router.delete('/:id', (req, res) => {
         });
     });
 });
-// PATCH - Completar o reabrir una actividad
+
+
+// PATCH - Completar o reabrir una actividad propia
 router.patch('/:id/estado', (req, res) => {
 
     const id = Number(req.params.id);
@@ -249,14 +297,14 @@ router.patch('/:id/estado', (req, res) => {
         });
     }
 
-    // Actualizar únicamente el estado de la actividad
+    // Actualizar el estado únicamente de actividades propias
     const sql = `
         UPDATE actividades
         SET completada = ?
-        WHERE id = ?
+        WHERE id = ? AND usuario_id = ?
     `;
 
-    db.run(sql, [completada, id], function (error) {
+    db.run(sql, [completada, id, req.usuario.id], function (error) {
 
         if (error) {
             return res.status(500).json({
@@ -278,4 +326,5 @@ router.patch('/:id/estado', (req, res) => {
 });
 
 
+// Exportar las rutas
 module.exports = router;
